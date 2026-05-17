@@ -1,0 +1,19 @@
+{
+  "name": "rapid-agent-gitlab-guard",
+  "version": "0.1.0",
+  "description": "Google Cloud Rapid Agent Hackathon project: a Gemini-ready GitLab MCP agent for release-risk triage.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check public/app.js"
+  },
+  "keywords": [
+    "google-cloud",
+    "gemini",
+    "gitlab",
+    "mcp",
+    "agent",
+    "hackathon"
+  ],
+  "license": "Apache-2.0"
+}

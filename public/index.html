@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Release Guard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Google Cloud Rapid Agent Hackathon · GitLab MCP track</p>
+          <h1>Release Guard</h1>
+          <p class="lede">A Gemini-ready agent that reads GitLab merge request context through MCP-style tools and decides what can safely ship.</p>
+        </div>
+        <button id="run">Run release triage</button>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel controls">
+          <label>
+            <span>Release name</span>
+            <input id="release-name" value="May checkout release" />
+          </label>
+          <div class="stack">
+            <article>
+              <span>LLM</span>
+              <strong id="model-state">Gemini if configured</strong>
+            </article>
+            <article>
+              <span>MCP</span>
+              <strong>GitLab-compatible tools</strong>
+            </article>
+            <article>
+              <span>Cloud path</span>
+              <strong>Cloud Run + Agent Builder</strong>
+            </article>
+          </div>
+        </aside>
+
+        <section class="panel result">
+          <div class="panel-head">
+            <h2>Risk decision</h2>
+            <span id="status">ready</span>
+          </div>
+          <p id="summary">Run the agent to analyze the release train.</p>
+          <div id="cards" class="cards"></div>
+        </section>
+
+        <section class="panel actions">
+          <h2>Next actions</h2>
+          <ol id="actions"></ol>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
